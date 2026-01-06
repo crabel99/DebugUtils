@@ -1,0 +1,8 @@
+{
+  "name": "DebugUtils",
+  "version": "0.9.0",
+  "description": "Debug utilities for SimIO devices",
+  "keywords": "debug,logging,SAMD",
+  "frameworks": ["arduino"],
+  "platforms": ["atmelsam"]
+}
