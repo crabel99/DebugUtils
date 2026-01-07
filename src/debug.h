@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 
-#if defined(ARDUINO_FAKE) || defined(UNIT_TEST)
+#if defined(ARDUINO_FAKE)
 #include <sstream>
 #include <string>
 
@@ -24,10 +24,6 @@ inline void debuglog_print_value(const T &value, bool newline)
 #include "SerialRTT.h"
 #endif
 
-// To enable testing or debugging uncomment the appropriate line.
-#define _DEBUG_
-// #define _TEST_
-
 // Logging Levels
 // Usage: Define LOG_LEVEL in your project's define.h or build flags BEFORE including this header.
 // Example in define.h:
@@ -48,7 +44,7 @@ inline void debuglog_print_value(const T &value, bool newline)
 
 // Define SERIAL_PORT based on build context
 #ifndef SERIAL_PORT
-#if defined(ARDUINO_FAKE) || defined(UNIT_TEST)
+#if defined(ARDUINO_FAKE)
 // Native/unit tests: use debuglog (no serial output)
 #define SERIAL_PORT native_log_sink_not_used
 #else
@@ -57,22 +53,12 @@ inline void debuglog_print_value(const T &value, bool newline)
 #endif
 #endif /*SERIAL_PORT*/
 
-#ifdef _FLUSH_LOGS_
-#define SERIAL_FLUSH() SERIAL_PORT.flush()
-#else
-#define SERIAL_FLUSH() // No flush by default
-#endif
+// SerialRTT has no flush, so SERIAL_FLUSH is always a no-op
+#define SERIAL_FLUSH()
 
-#ifdef _TEST_
-#define LOG_PRINT(level, a) \
-    if (level <= LOG_LEVEL) \
-        SERIAL_PORT.print(a);
-#define LOG_PRINTLN(level, a) \
-    if (level <= LOG_LEVEL)   \
-        SERIAL_PORT.println(a);
-#else
-#ifdef _DEBUG_
-#if defined(ARDUINO_FAKE) || defined(UNIT_TEST)
+// Logging macros - controlled by consuming project
+#if defined(_DEBUG_) && defined(ARDUINO_FAKE)
+// Native/unit tests: use debuglog (OS stream)
 #define LOG_PRINT(level, a)                 \
     do                                      \
     {                                       \
@@ -85,20 +71,22 @@ inline void debuglog_print_value(const T &value, bool newline)
         if (level <= LOG_LEVEL)            \
             debuglog_print_value(a, true); \
     } while (0)
-#else
+
+#elif defined(_DEBUG_)
+// Hardware: use SerialRTT
 #define LOG_PRINT(level, a) \
     if (level <= LOG_LEVEL) \
         SERIAL_PORT.print(a);
 #define LOG_PRINTLN(level, a) \
     if (level <= LOG_LEVEL)   \
         SERIAL_PORT.println(a);
-#endif
-#else /*_DEBUG_*/
+
+#else
+// _DEBUG_ not defined: no logging
 #define LOG_PRINT(level, a)
 #define LOG_PRINTLN(level, a)
-#endif
 
-#endif /*_TEST_*/
+#endif
 
 // Convenience logging macros
 #define _PPE(a) LOG_PRINT(LOG_ERROR, a)   // Error
