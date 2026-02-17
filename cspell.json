@@ -4,16 +4,26 @@
   "dictionaryDefinitions": [],
   "dictionaries": [],
   "words": [
+    "apdisk",
     "atmelsam",
+    "donotpresent",
     "Doxyfile",
+    "ehthumbs",
+    "encryptable",
+    "esktop",
+    "fseventsd",
     "graphviz",
     "ifsh",
     "MAINPAGE",
     "MDFILE",
+    "msix",
     "PARAMDOC",
     "SAMD",
     "SEGGER",
-    "UNDOC"
+    "stackdump",
+    "timemachine",
+    "UNDOC",
+    "venv"
   ],
   "ignoreWords": [],
   "import": []
