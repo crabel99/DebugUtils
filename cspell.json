@@ -3,7 +3,7 @@
   "ignorePaths": [],
   "dictionaryDefinitions": [],
   "dictionaries": [],
-  "words": ["atmelsam", "SAMD"],
+  "words": ["atmelsam", "ifsh", "SAMD", "SEGGER"],
   "ignoreWords": [],
   "import": []
 }
