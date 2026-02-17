@@ -1,10 +1,6 @@
 .pio
 .venv
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
+.vscode
 logs/
 
 # C++ build artifacts
