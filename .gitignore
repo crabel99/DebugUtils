@@ -88,3 +88,6 @@ build/
 Build/
 out/
 dist/
+
+# Doxygen
+docs/_build/

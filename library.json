@@ -1,8 +1,28 @@
 {
   "name": "DebugUtils",
-  "version": "0.9.0",
-  "description": "Debug utilities for SimIO devices",
-  "keywords": "debug,logging,SAMD",
+  "version": "1.0.0",
+  "description": "Cross-platform logging macros for Arduino targets and native tests",
+  "license": "MIT",
+  "keywords": ["debug", "logging", "arduino", "native-test", "SAMD"],
+  "authors": {
+    "name": "Cal Abel"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crabel99/DebugUtils.git"
+  },
+  "build": {
+    "includeDir": "src"
+  },
+  "dependencies": [
+    {
+      "name": "SerialRTT",
+      "version": "^1.0.0",
+      "frameworks": "arduino",
+      "platforms": "atmelsam",
+      "url": "https://github.com/crabel99/SerialRTT.git"
+    }
+  ],
   "frameworks": ["arduino"],
-  "platforms": ["atmelsam"]
+  "platforms": ["atmelsam", "native"]
 }

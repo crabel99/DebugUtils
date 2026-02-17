@@ -3,7 +3,18 @@
   "ignorePaths": [],
   "dictionaryDefinitions": [],
   "dictionaries": [],
-  "words": ["atmelsam", "ifsh", "SAMD", "SEGGER"],
+  "words": [
+    "atmelsam",
+    "Doxyfile",
+    "graphviz",
+    "ifsh",
+    "MAINPAGE",
+    "MDFILE",
+    "PARAMDOC",
+    "SAMD",
+    "SEGGER",
+    "UNDOC"
+  ],
   "ignoreWords": [],
   "import": []
 }
